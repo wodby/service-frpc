@@ -22,7 +22,7 @@ configuration for FRPC.
 | Type | Infrastructure service |
 | Workloads | `main` (Deployment), primary |
 | Containers | `frpc` |
-| Helm | chart `oci://registry-1.docker.io/wodby/frpc`; version `0.4.0` |
+| Helm | chart `oci://registry-1.docker.io/wodby/frpc`; version `0.5.0` |
 
 ## Role in Wodby infrastructure
 
@@ -30,6 +30,18 @@ Wodby installs this service through a Kubernetes system stack when it is
 required by the cluster provider or selected infrastructure configuration. It
 runs as a cluster-owned system app and is not offered as a user-deployable
 application service.
+
+## Server certificate verification
+
+FRPC verifies the FRPS server certificate when the Wodby installation is
+configured with the CA certificate that signs it. FRPC then connects only to a
+server whose certificate chains to that CA or to a publicly trusted CA, issued
+for the FRPS host. Without that configuration FRPC accepts any server
+certificate, as before.
+
+The pod reports ready only when FRPS has accepted its routes. A deployment whose
+FRPC cannot reach or verify FRPS does not become ready, so its upgrade fails and
+rolls back instead of leaving the cluster without a tunnel.
 
 ## Platform maintenance
 

@@ -12,7 +12,7 @@ helm:
   name: wodby
   source: oci://registry-1.docker.io/wodby/frpc
   chart: oci://registry-1.docker.io/wodby/frpc
-  version: 0.4.1
+  version: 0.5.0
   values:
   - name: frpc.name
     value: '{{kubernetes.fullName}}'
@@ -44,6 +44,14 @@ helm:
     value: '{{kubernetes.frpc.shellHttpPassword}}'
   - name: frpc.egressProxyExistingSecret
     value: '{{kubernetes.frpc.egressProxyExistingSecret}}'
+  # CA certificate of the FRPS server certificate. Empty until the installation
+  # is given one; FRPC then accepts any server certificate, as before. With it,
+  # FRPC also accepts a publicly trusted certificate, the way back if that CA is
+  # lost.
+  - name: frpc.tlsTrustedCA
+    value: '{{kubernetes.frpc.tlsTrustedCA}}'
+  - name: frpc.tlsUseSystemCA
+    value: '{{kubernetes.frpc.tlsUseSystemCA}}'
 
 workloads:
 - name: main
